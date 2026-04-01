@@ -1,0 +1,13 @@
+services:
+  vins_fusion:
+    build:
+      context: ..
+      dockerfile: docker/vins_fusion/Dockerfile
+    container_name: agri-nav-vins
+    stdin_open: true
+    tty: true
+    working_dir: /workspace/catkin_ws
+    volumes:
+      - ..:/workspace
+      - ../data:/workspace/data
+      - ../results:/workspace/results
