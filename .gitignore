@@ -7,6 +7,13 @@ devel/
 install/
 log/
 
+catkin_ws/.catkin_workspace
+catkin_ws/src/CMakeLists.txt
+catkin_ws/build/
+catkin_ws/devel/
+catkin_ws/install/
+catkin_ws/log/
+
 third_party/**/build/
 third_party/**/devel/
 third_party/**/install/
