@@ -32,7 +32,9 @@ WORKDIR /opt/ceres-solver
 RUN git checkout 1.14.0
 RUN mkdir build
 WORKDIR /opt/ceres-solver/build
-RUN cmake .. && make -j$(nproc) && make install
+RUN cmake .. -DBUILD_TESTING=OFF -DBUILD_EXAMPLES=OFF
+RUN make -j2
+RUN make install
 
 WORKDIR /workspace
 RUN /bin/bash -lc "source /opt/ros/melodic/setup.bash && mkdir -p catkin_ws/src"
