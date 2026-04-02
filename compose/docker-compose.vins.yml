@@ -7,6 +7,7 @@ services:
     stdin_open: true
     tty: true
     working_dir: /workspace/catkin_ws
+    command: sleep infinity
     volumes:
       - ..:/workspace
       - ../data:/workspace/data
