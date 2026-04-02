@@ -1,0 +1,10 @@
+name: euroc
+type: rosbag
+purpose: smoke_test
+source: https://projects.asl.ethz.ch/datasets/doku.php?id=kmavvisualinertialdatasets
+local_root: data/raw/euroc
+sequences:
+  - MH_01_easy
+notes:
+  - Use as the first validation dataset before Rosario v2.
+  - Store downloaded bags under data/raw/euroc.
