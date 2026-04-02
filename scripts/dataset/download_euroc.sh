@@ -1,20 +1,15 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 DATA_DIR="$ROOT_DIR/data/raw/euroc"
-FILE_NAME="MH_01_easy.bag"
-URL="http://robotics.ethz.ch/~asl-datasets/ijrr_euroc_mav_dataset/machine_hall/MH_01_easy/MH_01_easy.bag"
+FILE_NAME="Machine_Hall_Datasets.zip"
+URL="https://www.research-collection.ethz.ch/bitstreams/7b2419c1-62b5-4714-b7f8-485e5fe3e5fe/download"
 
 mkdir -p "$DATA_DIR"
 cd "$DATA_DIR"
 
-if [ -f "$FILE_NAME" ]; then
-    echo "File already exists: $DATA_DIR/$FILE_NAME"
-    exit 0
-fi
-
-curl -L "$URL" -o "$FILE_NAME"
+curl --http1.1 -L -C - --retry 5 --retry-delay 5 -o "$FILE_NAME" "$URL"
 
 if [ ! -f "$FILE_NAME" ]; then
     echo "Download failed"
