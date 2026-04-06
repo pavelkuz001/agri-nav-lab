@@ -1,0 +1,15 @@
+name: lio_sam_official_sample
+type: rosbag
+purpose: lidar_imu_vertical_slice
+source_repo: https://github.com/TixiaoShan/LIO-SAM
+local_root: data/raw/lio_sam_official
+selected_sequence:
+  label: "walking"
+  status: "to_download"
+modalities:
+  - lidar
+  - imu
+notes:
+  - Use the official LIO-SAM sample dataset first.
+  - This vertical slice is intended to validate the baseline LIO-SAM pipeline before searching for a farm-specific LiDAR-IMU dataset.
+  - Verify that the sample bag contains ring and time fields required by LIO-SAM.
