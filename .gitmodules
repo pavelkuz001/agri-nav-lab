@@ -1,3 +1,6 @@
 [submodule "third_party/VINS-Fusion"]
 	path = third_party/VINS-Fusion
 	url = https://github.com/HKUST-Aerial-Robotics/VINS-Fusion.git
+[submodule "third_party/LIO-SAM"]
+	path = third_party/LIO-SAM
+	url = https://github.com/TixiaoShan/LIO-SAM.git
