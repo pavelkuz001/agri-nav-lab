@@ -1,0 +1,12 @@
+services:
+  lio_sam:
+    build:
+      context: ..
+      dockerfile: docker/lio_sam/Dockerfile
+    container_name: agri-nav-lio-sam
+    stdin_open: true
+    tty: true
+    working_dir: /workspace/catkin_ws
+    command: sleep infinity
+    volumes:
+      - ..:/workspace

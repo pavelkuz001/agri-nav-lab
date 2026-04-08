@@ -1,0 +1,24 @@
+name: lio_sam_official_sample
+type: rosbag
+purpose: lidar_imu_vertical_slice
+source_repo: https://github.com/TixiaoShan/LIO-SAM
+local_root: data/raw/lio_sam_official
+selected_sequence:
+  label: "walking"
+  bag_file: "data/raw/lio_sam_official/walking/base/walking_dataset.bag"
+  status: "downloaded"
+selected_topics:
+  lidar: "/points_raw"
+  imu: "/imu_correct"
+optional_topics:
+  imu_raw: "/imu_raw"
+  gps_fix: "/gx5/gps/fix"
+  gps_odom: "/gx5/nav/odom"
+  velodyne_packets: "/velodyne_packets"
+modalities:
+  - lidar
+  - imu
+notes:
+  - Use the official LIO-SAM sample dataset first.
+  - This vertical slice validates the baseline LIO-SAM pipeline before searching for a farm-specific LiDAR-IMU dataset.
+  - The selected bag already contains PointCloud2 and IMU topics.
