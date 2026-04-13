@@ -1,0 +1,5 @@
+<launch>
+    <rosparam file="/workspace/configs/lio_sam/citrusfarm/params.yaml" command="load" />
+    <include file="$(find lio_sam)/launch/include/module_loam.launch" />
+    <include file="$(find lio_sam)/launch/include/module_robot_state_publisher.launch" />
+</launch>

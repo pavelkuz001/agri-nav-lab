@@ -1,0 +1,26 @@
+name: citrus_farm
+type: rosbag
+purpose: agricultural_lidar_imu_vertical_slice
+source_repo: https://github.com/UCR-Robotics/Citrus-Farm-Dataset
+local_root: data/raw/citrus_farm
+selected_sequence:
+  id: "01_13B_Jackal"
+  segment_bag: "base_2023-07-18-14-44-35_2.bag"
+  duration_seconds: 220
+  status: "base_downloaded_gt_downloaded"
+modalities:
+  - lidar
+  - imu
+  - gps_rtk
+  - ground_truth
+selected_topics:
+  lidar: "/velodyne_points"
+  imu: "/microstrain/imu/data"
+  gps_fix: "/piksi/navsatfix_best_fix"
+  gt_odom: "/gps/fix/odometry"
+notes:
+  - Agricultural dataset recorded in citrus orchard conditions.
+  - Point cloud contains ring but no per-point time field.
+  - Vanilla LIO-SAM starts only after IMU timestamp preprocessing.
+  - Minimal successful preprocessing: rewrite IMU header.stamp to bag time.
+  - Deskew remains disabled because point cloud timestamp is unavailable.
